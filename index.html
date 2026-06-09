@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sathish Portfolio</title>
+<title>SATHISH</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,24 +23,57 @@
 body{
     font-family:'Poppins',sans-serif;
     background:#050505;
-    color:#fff;
+    color:white;
     overflow-x:hidden;
 }
 
-.container{
-    width:min(1200px,90%);
-    margin:auto;
+/* ANIMATED BACKGROUND */
+
+.gradient-bg{
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(
+    -45deg,
+    #050505,
+    #17002f,
+    #4200ff,
+    #0d001b);
+    background-size:400% 400%;
+    animation:gradientMove 18s ease infinite;
+    z-index:-5;
 }
 
-/* SCROLLBAR */
-
-::-webkit-scrollbar{
-    width:8px;
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
-::-webkit-scrollbar-thumb{
-    background:#8b2cff;
-    border-radius:20px;
+/* FLOATING BLURS */
+
+.blur{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.25;
+    z-index:-4;
+}
+
+.blur1{
+    width:400px;
+    height:400px;
+    background:#6a00ff;
+    top:-120px;
+    left:-120px;
+}
+
+.blur2{
+    width:400px;
+    height:400px;
+    background:#b211ed;
+    bottom:-120px;
+    right:-120px;
 }
 
 /* NAVBAR */
@@ -50,35 +83,36 @@ nav{
     top:0;
     left:0;
     width:100%;
-    z-index:1000;
-    padding:20px 5%;
+    padding:22px 8%;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    backdrop-filter:blur(12px);
-    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.05);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
 }
 
 .logo{
     font-size:28px;
     font-weight:700;
-    letter-spacing:1px;
+    letter-spacing:2px;
 }
 
 nav ul{
-    display:flex;
-    gap:25px;
     list-style:none;
+    display:flex;
+    gap:30px;
 }
 
-nav ul li a{
+nav ul a{
+    color:white;
     text-decoration:none;
-    color:#fff;
     transition:.3s;
 }
 
-nav ul li a:hover{
-    color:#8b2cff;
+nav ul a:hover{
+    color:#b211ed;
 }
 
 /* HERO */
@@ -89,63 +123,46 @@ nav ul li a:hover{
     justify-content:center;
     align-items:center;
     text-align:center;
-    position:relative;
-    overflow:hidden;
-}
-
-.blur1,
-.blur2{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(120px);
-    opacity:.35;
-}
-
-.blur1{
-    width:350px;
-    height:350px;
-    background:#6a00ff;
-    top:-100px;
-    left:-100px;
-}
-
-.blur2{
-    width:350px;
-    height:350px;
-    background:#b211ed;
-    bottom:-100px;
-    right:-100px;
+    padding:0 5%;
 }
 
 .hero-content{
     max-width:900px;
-    width:90%;
 }
 
 .hero h1{
-    font-size:90px;
-    line-height:1.1;
-    margin-bottom:20px;
+    font-size:110px;
+    line-height:1;
+    font-weight:800;
+    margin-bottom:25px;
 }
 
 .hero p{
     font-size:20px;
-    color:#cfcfcf;
+    color:#d5d5d5;
     line-height:1.8;
-    margin-bottom:35px;
+    margin-bottom:40px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
 .btn{
-    display:inline-block;
-    padding:15px 35px;
-    border-radius:50px;
+    padding:16px 38px;
+    border-radius:60px;
     text-decoration:none;
     transition:.4s;
+    font-weight:500;
 }
 
 .primary{
-    background:#8b2cff;
-    color:#fff;
+    background:#b211ed;
+    color:white;
+    box-shadow:0 0 30px rgba(178,17,237,.4);
 }
 
 .primary:hover{
@@ -153,126 +170,85 @@ nav ul li a:hover{
 }
 
 .secondary{
-    border:1px solid rgba(255,255,255,.2);
-    color:#fff;
-    margin-left:15px;
+    color:white;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
 }
 
 .secondary:hover{
-    background:#fff;
-    color:#000;
+    background:white;
+    color:black;
 }
 
-/* SECTION */
+/* SECTIONS */
 
 section{
-    padding:120px 0;
+    padding:120px 10%;
 }
 
 .section-title{
+    font-size:60px;
     text-align:center;
-    font-size:55px;
-    margin-bottom:60px;
+    margin-bottom:50px;
 }
 
 /* ABOUT */
 
-.about-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    align-items:center;
+.about{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
 }
 
-.about-image img{
-    width:100%;
-    border-radius:25px;
-}
-
-.about-text p{
-    color:#ccc;
-    line-height:1.9;
+.about p{
+    color:#d0d0d0;
+    line-height:2;
     font-size:18px;
 }
 
-/* SKILLS */
+/* JOURNEY */
 
-.skills{
+.journey{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
+    gap:30px;
+    max-width:900px;
+    margin:auto;
 }
 
-.skill-card{
+.journey-card{
     background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.08);
-    padding:25px;
-    text-align:center;
-    border-radius:20px;
-    transition:.3s;
-}
-
-.skill-card:hover{
-    transform:translateY(-8px);
-    border-color:#8b2cff;
-}
-
-/* SERVICES */
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-}
-
-.card{
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
     padding:35px;
     border-radius:25px;
-    transition:.3s;
 }
 
-.card:hover{
-    transform:translateY(-10px);
-    border-color:#8b2cff;
-}
-
-.card h3{
+.journey-card h3{
     margin-bottom:15px;
 }
 
-.card p{
-    color:#ccc;
+.journey-card p{
+    color:#d0d0d0;
+    line-height:1.8;
 }
 
-/* PORTFOLIO */
+/* DISCORD */
 
-.projects{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:25px;
+.discord-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:60px;
 }
 
-.project{
-    overflow:hidden;
-    border-radius:25px;
-    background:#111;
-}
-
-.project img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-}
-
-.project-content{
-    padding:20px;
-}
-
-.project-content p{
-    color:#ccc;
-    margin-top:10px;
+.discord-box p{
+    color:#d0d0d0;
+    margin:20px 0 30px;
 }
 
 /* CONTACT */
@@ -282,7 +258,7 @@ section{
 }
 
 .contact p{
-    color:#ccc;
+    color:#d0d0d0;
     margin-bottom:25px;
 }
 
@@ -291,16 +267,16 @@ section{
 footer{
     text-align:center;
     padding:30px;
+    border-top:1px solid rgba(255,255,255,.08);
     color:#888;
-    background:#0f0f0f;
 }
 
-/* REVEAL ANIMATION */
+/* REVEAL */
 
 .reveal{
     opacity:0;
-    transform:translateY(50px);
-    transition:1s;
+    transform:translateY(60px);
+    transition:1s ease;
 }
 
 .reveal.active{
@@ -313,15 +289,11 @@ footer{
 @media(max-width:900px){
 
     .hero h1{
-        font-size:55px;
-    }
-
-    .about-grid{
-        grid-template-columns:1fr;
+        font-size:65px;
     }
 
     .section-title{
-        font-size:40px;
+        font-size:42px;
     }
 }
 
@@ -332,17 +304,15 @@ footer{
     }
 
     .hero h1{
-        font-size:42px;
+        font-size:48px;
     }
 
     .hero p{
         font-size:17px;
     }
 
-    .secondary{
-        margin-left:0;
-        margin-top:15px;
-        display:block;
+    .discord-box{
+        padding:35px;
     }
 }
 
@@ -350,174 +320,143 @@ footer{
 </head>
 <body>
 
+<div class="gradient-bg"></div>
+
+<div class="blur blur1"></div>
+<div class="blur blur2"></div>
+
 <nav>
+
     <div class="logo">SATHISH</div>
 
     <ul>
-        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#discord">Discord</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+
 </nav>
 
-<section class="hero" id="home">
-
-    <div class="blur1"></div>
-    <div class="blur2"></div>
+<section class="hero">
 
     <div class="hero-content">
 
         <h1>SATHISH</h1>
 
         <p>
-            Frontend Developer & Creative Designer creating
-            modern websites with clean code, premium design
-            and responsive user experiences.
+            Modern digital creator focused on elegant design,
+            smooth experiences and premium web aesthetics.
         </p>
 
-        <a href="#portfolio" class="btn primary">
-            View My Work
-        </a>
+        <div class="buttons">
 
-        <a href="https://discord.gg/K9SRvztKhn"
-           target="_blank"
-           class="btn secondary">
-           Join Discord
-        </a>
+            <a href="#about" class="btn primary">
+                Explore
+            </a>
+
+            <a href="https://discord.gg/K9SRvztKhn"
+               target="_blank"
+               class="btn secondary">
+               Join Discord
+            </a>
+
+        </div>
 
     </div>
 
 </section>
 
 <section id="about" class="reveal">
-<div class="container">
 
-    <h2 class="section-title">About Me</h2>
+    <h2 class="section-title">About</h2>
 
-    <div class="about-grid">
+    <div class="about">
 
-        <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43?w=1200" alt="">
+        <p>
+            I enjoy creating clean and modern digital experiences.
+            My focus is on premium design, smooth interactions,
+            responsive layouts and visually engaging interfaces
+            that work beautifully on desktop and mobile devices.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="journey" class="reveal">
+
+    <h2 class="section-title">Journey</h2>
+
+    <div class="journey">
+
+        <div class="journey-card">
+            <h3>Design Philosophy</h3>
+            <p>
+                Simplicity, elegance and smooth interaction
+                are at the center of every project.
+            </p>
         </div>
 
-        <div class="about-text">
+        <div class="journey-card">
+            <h3>Creative Process</h3>
             <p>
-                I build modern responsive websites with
-                HTML, CSS and JavaScript. My focus is creating
-                premium user experiences that look beautiful
-                on both desktop and mobile devices.
+                Combining modern visuals with user-focused
+                experiences to create memorable websites.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3>Future Vision</h3>
+            <p>
+                Building premium digital experiences that
+                feel immersive, modern and timeless.
             </p>
         </div>
 
     </div>
 
-</div>
 </section>
 
-<section id="skills" class="reveal">
-<div class="container">
+<section id="discord" class="reveal">
 
-    <h2 class="section-title">Skills</h2>
+    <h2 class="section-title">Community</h2>
 
-    <div class="skills">
+    <div class="discord-box">
 
-        <div class="skill-card">HTML5</div>
-        <div class="skill-card">CSS3</div>
-        <div class="skill-card">JavaScript</div>
-        <div class="skill-card">Responsive Design</div>
-        <div class="skill-card">UI/UX Design</div>
-        <div class="skill-card">Web Development</div>
+        <h3>Join My Discord</h3>
+
+        <p>
+            Connect with the community and stay updated.
+        </p>
+
+        <a href="https://discord.gg/K9SRvztKhn"
+           target="_blank"
+           class="btn primary">
+           Join Now
+        </a>
 
     </div>
 
-</div>
-</section>
-
-<section id="services" class="reveal">
-<div class="container">
-
-    <h2 class="section-title">Services</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Website Design</h3>
-            <p>Create modern and attractive website layouts.</p>
-        </div>
-
-        <div class="card">
-            <h3>Frontend Development</h3>
-            <p>Responsive websites built with modern code.</p>
-        </div>
-
-        <div class="card">
-            <h3>UI/UX Design</h3>
-            <p>Clean user experiences focused on usability.</p>
-        </div>
-
-    </div>
-
-</div>
-</section>
-
-<section id="portfolio" class="reveal">
-<div class="container">
-
-    <h2 class="section-title">Portfolio</h2>
-
-    <div class="projects">
-
-        <div class="project">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="">
-            <div class="project-content">
-                <h3>Business Website</h3>
-                <p>Responsive website built for modern businesses.</p>
-            </div>
-        </div>
-
-        <div class="project">
-            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200" alt="">
-            <div class="project-content">
-                <h3>Portfolio Website</h3>
-                <p>Premium personal portfolio design.</p>
-            </div>
-        </div>
-
-        <div class="project">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200" alt="">
-            <div class="project-content">
-                <h3>Landing Page</h3>
-                <p>Conversion-focused marketing page.</p>
-            </div>
-        </div>
-
-    </div>
-
-</div>
 </section>
 
 <section id="contact" class="contact reveal">
-<div class="container">
 
-    <h2 class="section-title">Contact</h2>
+    <h2 class="section-title">Let's Connect</h2>
 
     <p>
-        Interested in working together?
-        Let's create something amazing.
+        Open to new ideas, collaborations and creative projects.
     </p>
 
-    <a href="mailto:your@email.com" class="btn primary">
-        Contact Me
+    <a href="mailto:your@email.com"
+       class="btn primary">
+       Contact Me
     </a>
 
-</div>
 </section>
 
 <footer>
-    © 2026 Sathish Portfolio. All Rights Reserved.
+    © 2026 SATHISH. All Rights Reserved.
 </footer>
 
 <script>
@@ -529,13 +468,14 @@ function revealSections(){
     reveals.forEach(section=>{
 
         const top = section.getBoundingClientRect().top;
-        const trigger = window.innerHeight - 100;
+        const trigger = window.innerHeight - 120;
 
         if(top < trigger){
             section.classList.add('active');
         }
 
     });
+
 }
 
 window.addEventListener('scroll', revealSections);
